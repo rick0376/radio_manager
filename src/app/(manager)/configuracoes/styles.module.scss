@@ -1,0 +1,887 @@
+// src/app/(manager)/configuracoes/styles.module.scss 
+
+.page {
+    width: 100%;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.headerTop {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 8px;
+}
+
+.headerIcon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.12),
+            rgba(245, 179, 1, 0.045));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.32);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.pageTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 34px;
+    font-weight: 850;
+
+    letter-spacing: -0.03em;
+}
+
+.pageSubtitle {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ATUALIZAR
+========================================================= */
+
+.refreshButton {
+    min-height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    padding: 0 18px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 13px;
+
+    color: var(--text-secondary);
+
+    background:
+        var(--surface-3);
+
+    font: inherit;
+
+    font-size: 13px;
+    font-weight: 850;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background 160ms ease,
+        color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    border-color:
+        var(--border-strong);
+
+    color: var(--text-primary);
+
+    background:
+        var(--surface-hover);
+
+    box-shadow:
+        0 9px 22px rgba(0, 0, 0, 0.18);
+}
+
+.refreshButton:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.5;
+}
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.statusMessage,
+.errorMessage {
+    margin-bottom: 22px;
+
+    padding: 14px 16px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.statusMessage {
+    border:
+        1px solid var(--success-border);
+
+    color: #8cf1ba;
+
+    background:
+        var(--success-bg);
+}
+
+.errorMessage {
+    border:
+        1px solid var(--danger-border);
+
+    color: #fecaca;
+
+    background:
+        var(--danger-bg);
+}
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.section {
+    margin-bottom: 30px;
+}
+
+.sectionHeader {
+    margin-bottom: 15px;
+}
+
+.sectionTitleArea {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+.sectionIcon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    color: var(--gold);
+
+    background:
+        rgba(245, 179, 1, 0.08);
+
+    border:
+        1px solid rgba(245, 179, 1, 0.26);
+}
+
+.sectionTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 19px;
+
+    font-weight: 850;
+}
+
+.sectionDescription {
+    margin: 3px 0 0;
+
+    color: var(--text-subtle);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+/* =========================================================
+   GRID CONEXÕES
+========================================================= */
+
+.connectionGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    max-width: 900px;
+}
+
+/* =========================================================
+   GRID LIMITES
+========================================================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+/* =========================================================
+   CARDS DE CONEXÃO
+========================================================= */
+
+.card {
+    position: relative;
+
+    min-height: 190px;
+
+    overflow: hidden;
+
+    padding: 21px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 19px;
+
+    background:
+        radial-gradient(420px 180px at 0% 0%,
+            rgba(245, 179, 1, 0.045),
+            transparent 65%),
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.card::before {
+    position: absolute;
+
+    top: 0;
+    left: 18px;
+    right: 18px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent);
+
+    content: "";
+}
+
+.card:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(245, 179, 1, 0.45);
+
+    background:
+        radial-gradient(420px 180px at 0% 0%,
+            rgba(245, 179, 1, 0.065),
+            transparent 65%),
+        linear-gradient(145deg,
+            var(--surface-3),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-hover);
+}
+
+.cardHeader {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 17px;
+}
+
+.icon {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid rgba(245, 179, 1, 0.28);
+
+    border-radius: 13px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.11),
+            rgba(245, 179, 1, 0.035));
+}
+
+.cardLabel {
+    position: relative;
+
+    z-index: 1;
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--text-subtle);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.08em;
+}
+
+.card h3 {
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0 0 7px;
+
+    color: var(--text-primary);
+
+    font-size: 17px;
+
+    font-weight: 850;
+}
+
+.card p {
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+/* =========================================================
+   STATUS DAS CONEXÕES
+========================================================= */
+
+.statusOnline,
+.statusOffline {
+    min-height: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+}
+
+.statusOnline {
+    border:
+        1px solid var(--success-border);
+
+    color: #68eba2;
+
+    background:
+        var(--success-bg);
+}
+
+.statusOffline {
+    border:
+        1px solid var(--danger-border);
+
+    color: #ff929b;
+
+    background:
+        var(--danger-bg);
+}
+
+/* =========================================================
+   CARDS DE LIMITES
+========================================================= */
+
+.metricCard {
+    position: relative;
+
+    min-height: 170px;
+
+    overflow: hidden;
+
+    padding: 20px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.metricCard::before {
+    position: absolute;
+
+    top: 0;
+    left: 18px;
+    right: 18px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent);
+
+    content: "";
+}
+
+.metricCard:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(245, 179, 1, 0.45);
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-3),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-hover);
+}
+
+.metricIcon {
+    position: relative;
+
+    z-index: 1;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 12px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.11),
+            rgba(245, 179, 1, 0.035));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.27);
+}
+
+.metricLabel {
+    position: relative;
+
+    z-index: 1;
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--text-subtle);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.08em;
+}
+
+.metricCard h3 {
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0 0 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    font-weight: 750;
+}
+
+.value {
+    position: relative;
+
+    z-index: 1;
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--gold-light);
+
+    font-size: 27px;
+
+    font-weight: 900;
+
+    letter-spacing: -0.03em;
+}
+
+/* =========================================================
+   SEGURANÇA
+========================================================= */
+
+.securityCard {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 24px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 20px;
+
+    background:
+        radial-gradient(520px 240px at 0% 0%,
+            rgba(245, 179, 1, 0.055),
+            transparent 65%),
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.securityCard:hover {
+    border-color:
+        var(--border-strong);
+
+    box-shadow:
+        var(--shadow-hover);
+}
+
+.securityHeader {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.securityMainIcon {
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.12),
+            rgba(245, 179, 1, 0.045));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.28);
+}
+
+.securityBadge {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--success);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.08em;
+}
+
+.securityHeader h3 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 18px;
+
+    font-weight: 850;
+}
+
+.securityHeader p {
+    margin: 4px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    line-height: 1.45;
+}
+
+/* =========================================================
+   ITENS DE SEGURANÇA
+========================================================= */
+
+.securityList {
+    position: relative;
+
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.securityItem {
+    min-height: 92px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-3),
+            rgba(13, 23, 37, 0.9));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+    transition:
+        border-color 0.16s ease,
+        background 0.16s ease;
+}
+
+.securityItem:hover {
+    border-color:
+        var(--border-strong);
+
+    background:
+        linear-gradient(145deg,
+            #17263a,
+            var(--surface-2));
+}
+
+.securityIcon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    color: var(--gold);
+
+    background:
+        rgba(245, 179, 1, 0.08);
+
+    border:
+        1px solid rgba(245, 179, 1, 0.25);
+}
+
+.securityItem div:last-child {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.securityItem strong {
+    color: var(--text-primary);
+
+    font-size: 13px;
+}
+
+.securityItem span {
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ANIMAÇÃO
+========================================================= */
+
+.spin {
+    animation:
+        spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .header {
+        flex-direction: column;
+    }
+
+    .refreshButton {
+        width: 100%;
+    }
+
+    .connectionGrid,
+    .securityList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .pageTitle {
+        font-size: 28px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .metricCard {
+        min-height: auto;
+    }
+
+    .securityHeader {
+        align-items: flex-start;
+    }
+
+    .securityCard {
+        padding: 19px;
+    }
+}

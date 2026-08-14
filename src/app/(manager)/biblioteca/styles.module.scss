@@ -1,0 +1,1351 @@
+// src/app/(manager)/biblioteca/styles.module.scss 
+
+.page {
+    width: 100%;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.pageHeader {
+    margin-bottom: 28px;
+}
+
+.pageHeaderTop {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 8px;
+}
+
+.pageHeaderIcon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.12),
+            rgba(245, 179, 1, 0.045));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.32);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.pageTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 34px;
+    font-weight: 850;
+
+    letter-spacing: -0.03em;
+}
+
+.pageSubtitle {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   CARD DE CONTROLE
+========================================================= */
+
+.controlCard {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 24px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(520px 220px at 0% 0%,
+            rgba(245, 179, 1, 0.055),
+            transparent 65%),
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.controlCard:hover {
+    border-color:
+        var(--border-strong);
+
+    box-shadow:
+        var(--shadow-hover);
+}
+
+.controlCard::after {
+    position: absolute;
+
+    top: -100px;
+    right: -80px;
+
+    width: 195px;
+    height: 195px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(245, 179, 1, 0.09),
+            transparent 70%);
+
+    content: "";
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   CABEÇALHO DO CARD
+========================================================= */
+
+.controlHeader {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.controlTitleArea {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+.controlIcon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.12),
+            rgba(245, 179, 1, 0.045));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.28);
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.08em;
+}
+
+.controlTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 21px;
+
+    font-weight: 850;
+}
+
+.controlDescription {
+    margin: 4px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    line-height: 1.45;
+}
+
+/* =========================================================
+   CONTADOR
+========================================================= */
+
+.totalBadge {
+    min-height: 34px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    flex-shrink: 0;
+
+    padding: 7px 12px;
+
+    border:
+        1px solid rgba(245, 179, 1, 0.28);
+
+    border-radius: 999px;
+
+    color: var(--gold-light);
+
+    background:
+        rgba(94, 68, 5, 0.42);
+
+    font-size: 11px;
+
+    font-weight: 850;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar {
+    position: relative;
+
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(260px, 1fr) auto auto;
+
+    gap: 10px;
+}
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.selectWrapper {
+    min-height: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    background:
+        rgba(6, 13, 23, 0.72);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    transition:
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.selectWrapper:hover {
+    border-color:
+        var(--border-strong);
+}
+
+.selectWrapper:focus-within {
+    border-color:
+        rgba(245, 179, 1, 0.55);
+
+    background:
+        rgba(10, 18, 30, 0.9);
+
+    box-shadow:
+        0 0 0 3px rgba(245, 179, 1, 0.06);
+}
+
+.selectWrapper svg {
+    flex-shrink: 0;
+
+    color: var(--text-subtle);
+}
+
+.selectWrapper:focus-within svg {
+    color: var(--gold);
+}
+
+.selectWrapper select {
+    width: 100%;
+
+    min-width: 0;
+
+    height: 48px;
+
+    border: 0;
+    outline: 0;
+
+    color: var(--text-primary);
+
+    background: transparent;
+
+    font: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    color-scheme: dark;
+}
+
+.selectWrapper select option {
+    color: var(--text-primary);
+
+    background:
+        var(--surface-2);
+}
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.uploadButton,
+.refreshButton {
+    min-height: 50px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 18px;
+
+    border-radius: 14px;
+
+    font: inherit;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.16s ease,
+        background 0.16s ease,
+        border-color 0.16s ease,
+        filter 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.uploadButton {
+    border:
+        1px solid rgba(245, 179, 1, 0.42);
+
+    color: #171006;
+
+    background:
+        linear-gradient(135deg,
+            var(--gold-light),
+            #f5a623);
+
+    box-shadow:
+        0 8px 22px rgba(245, 179, 1, 0.16);
+}
+
+.uploadButton input {
+    display: none;
+}
+
+.uploadButton:hover:not(.uploadDisabled) {
+    transform:
+        translateY(-2px);
+
+    filter:
+        brightness(1.045);
+
+    box-shadow:
+        0 11px 28px rgba(245, 179, 1, 0.2);
+}
+
+.uploadDisabled {
+    cursor: not-allowed;
+
+    opacity: 0.48;
+}
+
+.refreshButton {
+    border:
+        1px solid var(--border);
+
+    color:
+        var(--text-secondary);
+
+    background:
+        var(--surface-3);
+}
+
+.refreshButton:hover:not(:disabled) {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        var(--border-strong);
+
+    color:
+        var(--text-primary);
+
+    background:
+        var(--surface-hover);
+}
+
+.refreshButton:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.48;
+}
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.errorBox,
+.successBox {
+    margin-top: 18px;
+
+    padding: 13px 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+
+    line-height: 1.45;
+}
+
+.errorBox {
+    border:
+        1px solid var(--danger-border);
+
+    color: #fecaca;
+
+    background:
+        var(--danger-bg);
+}
+
+.successBox {
+    border:
+        1px solid var(--success-border);
+
+    color: #8cf1ba;
+
+    background:
+        var(--success-bg);
+}
+
+/* =========================================================
+   SEÇÃO DA BIBLIOTECA
+========================================================= */
+
+.librarySection {
+    margin-top: 30px;
+}
+
+.sectionHeader {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 16px;
+}
+
+.sectionTitleArea {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+}
+
+.sectionIcon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    color: var(--gold);
+
+    background:
+        rgba(245, 179, 1, 0.08);
+
+    border:
+        1px solid rgba(245, 179, 1, 0.26);
+}
+
+.sectionTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+
+    font-weight: 850;
+}
+
+.sectionDescription {
+    margin: 3px 0 0;
+
+    color: var(--text-subtle);
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   ESTATÍSTICAS
+========================================================= */
+
+.libraryStats {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.statItem {
+    min-height: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 0 10px;
+
+    border:
+        1px solid rgba(245, 179, 1, 0.24);
+
+    border-radius: 999px;
+
+    color: var(--gold-light);
+
+    background:
+        rgba(94, 68, 5, 0.36);
+
+    font-size: 11px;
+
+    font-weight: 850;
+}
+
+/* =========================================================
+   LISTA DE MÚSICAS
+========================================================= */
+
+.trackList {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 11px;
+}
+
+/* =========================================================
+   CARD DA MÚSICA
+========================================================= */
+
+.trackCard {
+    position: relative;
+
+    min-height: 88px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    overflow: hidden;
+
+    padding: 15px 17px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        transform 0.17s ease,
+        border-color 0.17s ease,
+        background 0.17s ease,
+        box-shadow 0.17s ease;
+}
+
+.trackCard::before {
+    position: absolute;
+
+    top: 0;
+    left: 18px;
+    right: 18px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent);
+
+    content: "";
+}
+
+.trackCard:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        rgba(245, 179, 1, 0.45);
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-3),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-hover);
+}
+
+/* =========================================================
+   CONTEÚDO DA MÚSICA
+========================================================= */
+
+.trackMain {
+    position: relative;
+
+    z-index: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+.trackIcon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.11),
+            rgba(245, 179, 1, 0.035));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.27);
+}
+
+.trackInformation {
+    min-width: 0;
+}
+
+.trackLabel {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color:
+        var(--text-subtle);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.07em;
+}
+
+.trackInformation strong {
+    display: block;
+
+    color:
+        var(--text-primary);
+
+    font-size: 15px;
+
+    font-weight: 850;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   METADADOS
+========================================================= */
+
+.trackMeta {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px 15px;
+
+    margin-top: 6px;
+}
+
+.trackMeta span {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color:
+        var(--text-muted);
+
+    font-size: 11px;
+}
+
+.trackMeta svg {
+    color:
+        var(--text-subtle);
+}
+
+/* =========================================================
+   EXCLUIR
+========================================================= */
+
+.deleteButton {
+    position: relative;
+
+    z-index: 1;
+
+    width: 40px;
+    height: 40px;
+
+    flex:
+        0 0 40px;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 0;
+
+    border:
+        1px solid var(--danger-border);
+
+    border-radius: 11px;
+
+    color: #fca5a5;
+
+    background:
+        var(--danger-bg);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.deleteButton:hover:not(:disabled) {
+    transform:
+        translateY(-1px);
+
+    border-color:
+        rgba(248, 113, 113, 0.6);
+
+    color: #fecaca;
+
+    background:
+        rgba(185, 28, 28, 0.35);
+}
+
+.deleteButton:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.48;
+}
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.emptyState {
+    min-height: 190px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 28px;
+
+    border:
+        1px dashed var(--border);
+
+    border-radius: 18px;
+
+    color:
+        var(--text-muted);
+
+    background:
+        linear-gradient(145deg,
+            rgba(16, 28, 44, 0.78),
+            rgba(10, 18, 30, 0.72));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    text-align: center;
+}
+
+.emptyState svg {
+    color: var(--gold);
+}
+
+.emptyState strong {
+    color:
+        var(--text-primary);
+
+    font-size: 15px;
+}
+
+.emptyState span {
+    max-width: 420px;
+
+    color:
+        var(--text-subtle);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modalOverlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2000;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 20px;
+
+    background:
+        rgba(2, 7, 14, 0.84);
+
+    backdrop-filter:
+        blur(8px);
+}
+
+.modal {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 470px;
+
+    padding: 28px;
+
+    border:
+        1px solid var(--border-strong);
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(420px 200px at 0% 0%,
+            rgba(239, 68, 68, 0.08),
+            transparent 65%),
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.62);
+}
+
+.modalClose {
+    position: absolute;
+
+    top: 16px;
+    right: 16px;
+
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 0;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    color:
+        var(--text-muted);
+
+    background:
+        rgba(255, 255, 255, 0.03);
+
+    cursor: pointer;
+
+    transition:
+        color 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.modalClose:hover:not(:disabled) {
+    color:
+        var(--text-primary);
+
+    border-color:
+        var(--border-strong);
+
+    background:
+        var(--surface-3);
+}
+
+.modalIcon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 16px;
+
+    border-radius: 15px;
+
+    color: #f87171;
+
+    background:
+        rgba(127, 29, 29, 0.26);
+
+    border:
+        1px solid var(--danger-border);
+}
+
+.modalBadge {
+    color: #f87171;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.08em;
+}
+
+.modalTitle {
+    margin: 7px 0 9px;
+
+    color:
+        var(--text-primary);
+
+    font-size: 25px;
+
+    font-weight: 850;
+}
+
+.modalText {
+    margin: 0;
+
+    color:
+        var(--text-muted);
+
+    font-size: 14px;
+
+    line-height: 1.55;
+}
+
+/* =========================================================
+   ARQUIVO DA MODAL
+========================================================= */
+
+.fileToDelete {
+    margin-top: 15px;
+
+    padding: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 12px;
+
+    color:
+        var(--text-primary);
+
+    background:
+        var(--surface-3);
+}
+
+.fileToDelete svg {
+    flex-shrink: 0;
+
+    color: var(--gold);
+}
+
+.fileToDelete strong {
+    overflow-wrap: anywhere;
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   ALERTA MODAL
+========================================================= */
+
+.modalWarning {
+    margin-top: 18px;
+
+    padding: 14px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    border:
+        1px solid rgba(245, 179, 1, 0.24);
+
+    border-radius: 13px;
+
+    color:
+        var(--warning);
+
+    background:
+        rgba(245, 179, 1, 0.07);
+}
+
+.modalWarning svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.modalWarning div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.modalWarning strong {
+    color:
+        var(--gold-light);
+
+    font-size: 12px;
+}
+
+.modalWarning span {
+    color: #c7b27e;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.modalWarning b {
+    color: #ead08d;
+}
+
+/* =========================================================
+   AÇÕES MODAL
+========================================================= */
+
+.modalActions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 26px;
+}
+
+.cancelButton,
+.confirmDeleteButton {
+    min-height: 44px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 17px;
+
+    border-radius: 12px;
+
+    font: inherit;
+
+    font-size: 13px;
+
+    font-weight: 850;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.cancelButton {
+    border:
+        1px solid var(--border);
+
+    color:
+        var(--text-secondary);
+
+    background:
+        var(--surface-2);
+}
+
+.cancelButton:hover:not(:disabled) {
+    border-color:
+        var(--border-strong);
+
+    background:
+        var(--surface-3);
+}
+
+.confirmDeleteButton {
+    border:
+        1px solid var(--danger-border);
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #ef535f,
+            #c92e3c);
+
+    box-shadow:
+        0 8px 22px rgba(217, 52, 68, 0.18);
+}
+
+.confirmDeleteButton:hover:not(:disabled) {
+    transform:
+        translateY(-1px);
+
+    background:
+        linear-gradient(135deg,
+            #f45e69,
+            #d33645);
+}
+
+.cancelButton:disabled,
+.confirmDeleteButton:disabled,
+.modalClose:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.5;
+}
+
+/* =========================================================
+   ANIMAÇÃO
+========================================================= */
+
+.spin {
+    animation:
+        spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 900px) {
+    .toolbar {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .selectWrapper {
+        grid-column:
+            1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .pageTitle {
+        font-size: 28px;
+    }
+
+    .controlHeader,
+    .sectionHeader {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .selectWrapper {
+        grid-column: auto;
+    }
+
+    .uploadButton,
+    .refreshButton {
+        width: 100%;
+    }
+
+    .trackCard {
+        align-items: flex-start;
+    }
+
+    .trackMain {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    .controlCard {
+        padding: 18px;
+    }
+
+    .trackCard {
+        padding: 14px;
+    }
+
+    .trackMeta {
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+    .modal {
+        padding: 22px;
+    }
+
+    .modalActions {
+        flex-direction:
+            column-reverse;
+    }
+
+    .cancelButton,
+    .confirmDeleteButton {
+        width: 100%;
+    }
+}

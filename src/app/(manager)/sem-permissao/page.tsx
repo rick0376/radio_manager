@@ -1,0 +1,1 @@
+export default function Page(){return <><h1 className="pageTitle">Acesso não liberado</h1><p className="pageSubtitle">Seu usuário não possui a permissão necessária. Altere as permissões no Painel LHP.</p></>}

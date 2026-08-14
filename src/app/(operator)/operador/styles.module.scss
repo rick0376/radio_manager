@@ -1,0 +1,192 @@
+// src/app/(operator)/operador/styles.module.scss
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.welcome {
+    padding: 6px 0 2px;
+
+    h1 {
+        margin: 6px 0 8px;
+        font-size: clamp(28px,
+                4vw,
+                40px);
+
+        color: var(--text-primary);
+    }
+
+    p {
+        margin: 0;
+        font-size: 16px;
+        color: var(--text-secondary);
+    }
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,
+            minmax(280px, 1fr));
+
+    gap: 18px;
+}
+
+.card {
+    min-height: 175px;
+    padding: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background: var(--surface-1);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 16px;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+
+    &:hover {
+        transform:
+            translateY(-3px);
+
+        background:
+            var(--surface-hover);
+
+        border-color:
+            var(--gold-dark);
+    }
+
+    >svg {
+        margin-left: auto;
+        flex-shrink: 0;
+        color: var(--text-muted);
+    }
+}
+
+.cardIcon {
+    width: 62px;
+    height: 62px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background:
+        rgba(245,
+            179,
+            1,
+            0.1);
+
+    color: var(--gold);
+}
+
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    span {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    p {
+        margin: 0;
+        line-height: 1.55;
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+}
+
+.help {
+    padding: 20px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: var(--surface-1);
+
+    border:
+        1px solid var(--border-soft);
+
+    border-radius: 14px;
+
+    >div {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    svg {
+        flex-shrink: 0;
+        color: var(--gold);
+    }
+
+    strong,
+    span {
+        display: block;
+    }
+
+    strong {
+        margin-bottom: 3px;
+        color: var(--text-primary);
+    }
+
+    span {
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        min-height: 150px;
+        padding: 20px;
+    }
+
+    .cardIcon {
+        width: 54px;
+        height: 54px;
+    }
+
+    .help {
+        >svg {
+            display: none;
+        }
+    }
+}

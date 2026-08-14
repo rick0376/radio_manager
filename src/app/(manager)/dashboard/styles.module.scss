@@ -1,0 +1,693 @@
+// src/app/(manager)/dashboard/styles.module.scss 
+
+.dashboard {
+    width: 100%;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.header {
+    margin-bottom: 28px;
+}
+
+.headerTop {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 8px;
+}
+
+.headerIcon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.12),
+            rgba(245, 179, 1, 0.045));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.32);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.title {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 34px;
+    font-weight: 850;
+
+    letter-spacing: -0.03em;
+}
+
+.subtitle {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.section {
+    margin-top: 30px;
+}
+
+.sectionHeader {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 16px;
+}
+
+.sectionTitleArea {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+}
+
+.sectionIcon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    color: var(--gold);
+
+    background:
+        rgba(245, 179, 1, 0.08);
+
+    border:
+        1px solid rgba(245, 179, 1, 0.26);
+}
+
+.sectionTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 850;
+}
+
+.sectionDescription {
+    margin: 3px 0 0;
+
+    color: var(--text-subtle);
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.overviewGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.metricCard {
+    position: relative;
+
+    min-height: 175px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    padding: 21px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 19px;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    background:
+        radial-gradient(360px 170px at 0% 0%,
+            rgba(245, 179, 1, 0.045),
+            transparent 70%),
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.metricCard::after {
+    position: absolute;
+
+    top: -65px;
+    right: -55px;
+
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(245, 179, 1, 0.09),
+            transparent 70%);
+
+    content: "";
+
+    pointer-events: none;
+}
+
+.metricCard:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(245, 179, 1, 0.52);
+
+    background:
+        radial-gradient(360px 170px at 0% 0%,
+            rgba(245, 179, 1, 0.07),
+            transparent 70%),
+        linear-gradient(145deg,
+            var(--surface-3),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-hover);
+}
+
+/* =========================================================
+   TOPO DO RESUMO
+========================================================= */
+
+.metricTop {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.metricIcon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.12),
+            rgba(245, 179, 1, 0.045));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.28);
+}
+
+.metricPill {
+    min-height: 27px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border:
+        1px solid rgba(245, 179, 1, 0.24);
+
+    border-radius: 999px;
+
+    color: #ffd34f;
+
+    background:
+        rgba(94, 68, 5, 0.52);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   CONTEÚDO DO RESUMO
+========================================================= */
+
+.metricContent {
+    position: relative;
+
+    z-index: 1;
+
+    margin-top: 19px;
+}
+
+.metricLabel {
+    margin: 0 0 5px;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.metricValue {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 28px;
+
+    font-weight: 900;
+
+    letter-spacing: -0.03em;
+}
+
+.metricValueOnline {
+    color: var(--success);
+}
+
+.metricValueOffline {
+    color: var(--danger);
+}
+
+.metricFooter {
+    position: relative;
+
+    z-index: 1;
+
+    margin-top: auto;
+
+    padding-top: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--text-subtle);
+
+    font-size: 11px;
+}
+
+.metricLink {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    color: var(--gold);
+
+    font-weight: 850;
+}
+
+/* =========================================================
+   MÓDULOS
+========================================================= */
+
+.moduleGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.moduleCard {
+    position: relative;
+
+    min-height: 182px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    padding: 20px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-card);
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.moduleCard::before {
+    position: absolute;
+
+    top: 0;
+    left: 18px;
+    right: 18px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent);
+
+    content: "";
+}
+
+.moduleCard:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(245, 179, 1, 0.5);
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-3),
+            var(--surface-1));
+
+    box-shadow:
+        var(--shadow-hover);
+}
+
+/* =========================================================
+   TOPO DO MÓDULO
+========================================================= */
+
+.moduleTop {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.moduleIcon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(245, 179, 1, 0.11),
+            rgba(245, 179, 1, 0.035));
+
+    border:
+        1px solid rgba(245, 179, 1, 0.26);
+}
+
+.statusPill {
+    min-height: 26px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0 9px;
+
+    border:
+        1px solid rgba(245, 179, 1, 0.22);
+
+    border-radius: 999px;
+
+    color: #ffd23f;
+
+    background:
+        rgba(94, 68, 5, 0.5);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.03em;
+}
+
+/* =========================================================
+   TEXTO DO MÓDULO
+========================================================= */
+
+.moduleTitle {
+    margin: 16px 0 6px;
+
+    color: var(--text-primary);
+
+    font-size: 18px;
+
+    font-weight: 850;
+}
+
+.moduleDescription {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.moduleFooter {
+    margin-top: auto;
+
+    padding-top: 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--text-subtle);
+
+    font-size: 11px;
+}
+
+.openText {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--gold);
+
+    font-weight: 850;
+
+    transition:
+        gap 0.16s ease,
+        color 0.16s ease;
+}
+
+.moduleCard:hover .openText {
+    gap: 8px;
+
+    color: var(--gold-light);
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.stateBox {
+    position: relative;
+
+    min-height: 118px;
+
+    margin-bottom: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    padding: 28px;
+
+    border:
+        1px dashed var(--border);
+
+    border-radius: 18px;
+
+    color: var(--text-muted);
+
+    background:
+        linear-gradient(145deg,
+            rgba(16, 28, 44, 0.78),
+            rgba(10, 18, 30, 0.72));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    text-align: center;
+
+    line-height: 1.5;
+}
+
+.stateBox strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--text-primary);
+
+    font-size: 16px;
+}
+
+.stateBox p {
+    margin: 0;
+}
+
+/* =========================================================
+   ERRO
+========================================================= */
+
+.errorBox {
+    margin-bottom: 20px;
+
+    padding: 14px 16px;
+
+    border:
+        1px solid var(--danger-border);
+
+    border-radius: 14px;
+
+    color: #fecaca;
+
+    background:
+        var(--danger-bg);
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .overviewGrid,
+    .moduleGrid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .title {
+        font-size: 28px;
+    }
+
+    .overviewGrid,
+    .moduleGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .sectionHeader {
+        align-items: flex-start;
+    }
+
+    .metricCard,
+    .moduleCard {
+        min-height: auto;
+    }
+}

@@ -1,0 +1,349 @@
+// src/app/globals.scss 
+
+/* =========================================================
+   IDENTIDADE VISUAL LHP RADIO MANAGER
+========================================================= */
+
+:root {
+    /* Fundos */
+    --bg-page: #060b12;
+    --bg-sidebar: #0a121e;
+    --bg-topbar: rgba(9, 17, 28, 0.96);
+
+    /* Superfícies */
+    --surface-1: #0d1725;
+    --surface-2: #101c2c;
+    --surface-3: #152338;
+    --surface-hover: #16263b;
+
+    /* Bordas */
+    --border-soft: #24364d;
+    --border: #304762;
+    --border-strong: #3d5a7c;
+
+    /* Textos */
+    --text-primary: #f8fafc;
+    --text-secondary: #c8d5e5;
+    --text-muted: #97abc3;
+    --text-subtle: #7187a2;
+
+    /* Identidade LHP */
+    --gold: #f5b301;
+    --gold-light: #ffd05b;
+    --gold-dark: #9d7200;
+
+    /* Estados */
+    --success: #4ade80;
+    --success-bg: rgba(34, 197, 94, 0.1);
+    --success-border: rgba(74, 222, 128, 0.3);
+
+    --danger: #fb7185;
+    --danger-bg: rgba(127, 29, 29, 0.24);
+    --danger-border: rgba(248, 113, 113, 0.32);
+
+    --warning: #f6c75b;
+
+    /* Sombras */
+    --shadow-card:
+        0 12px 32px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    --shadow-hover:
+        0 16px 38px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+
+    background:
+        radial-gradient(900px 500px at 70% -150px,
+            rgba(245, 179, 1, 0.025),
+            transparent 70%),
+        var(--bg-page);
+
+    color: var(--text-primary);
+}
+
+html {
+    background: var(--bg-page);
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =========================================================
+   SELEÇÃO
+========================================================= */
+
+::selection {
+    color: #171006;
+
+    background: var(--gold-light);
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--border-strong) var(--bg-page);
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--bg-page);
+}
+
+*::-webkit-scrollbar-thumb {
+    border: 2px solid var(--bg-page);
+    border-radius: 999px;
+
+    background: var(--border-strong);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #527296;
+}
+
+/* =========================================================
+   BOTÃO INSTALAR
+========================================================= */
+
+.installButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 46px;
+
+    padding: 0 15px;
+
+    border: 1px solid rgba(245, 179, 1, 0.7);
+    border-radius: 13px;
+
+    color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(45, 32, 4, 0.9),
+            rgba(25, 18, 3, 0.95));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    font-weight: 850;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.16s ease,
+        border-color 0.16s ease,
+        background 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.installButton:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--gold);
+
+    background:
+        linear-gradient(145deg,
+            rgba(58, 41, 5, 0.95),
+            rgba(31, 22, 4, 0.98));
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.2),
+        0 0 18px rgba(245, 179, 1, 0.05);
+}
+
+/* =========================================================
+   CLASSES GLOBAIS LEGADAS
+   Mantidas enquanto migramos cada página para module.scss
+========================================================= */
+
+.muted {
+    color: var(--text-muted);
+}
+
+.errorBox {
+    padding: 12px 14px;
+
+    border: 1px solid var(--danger-border);
+    border-radius: 14px;
+
+    color: #fecaca;
+
+    background: var(--danger-bg);
+}
+
+.emptyState {
+    padding: 32px;
+
+    border: 1px dashed var(--border);
+    border-radius: 18px;
+
+    color: var(--text-muted);
+
+    background:
+        rgba(13, 23, 37, 0.55);
+
+    text-align: center;
+}
+
+.pageTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 32px;
+    font-weight: 850;
+
+    letter-spacing: -0.03em;
+}
+
+.pageSubtitle {
+    margin: 8px 0 24px;
+
+    color: var(--text-muted);
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   CARDS GLOBAIS LEGADOS
+========================================================= */
+
+.featureGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.featureCard {
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    color: inherit;
+
+    background:
+        linear-gradient(145deg,
+            var(--surface-2),
+            var(--surface-1));
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.featureCard:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(245, 179, 1, 0.48);
+
+    background:
+        linear-gradient(145deg,
+            #132034,
+            #0f1a29);
+
+    box-shadow: var(--shadow-hover);
+}
+
+.featureCard h3 {
+    margin: 10px 0 6px;
+}
+
+.statusPill {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    border:
+        1px solid rgba(245, 179, 1, 0.22);
+
+    border-radius: 999px;
+
+    color: #facc15;
+
+    background:
+        rgba(94, 68, 5, 0.48);
+
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* =========================================================
+   FOCO DE ACESSIBILIDADE
+========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid rgba(245, 179, 1, 0.8);
+
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 900px) {
+    .featureGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .pageTitle {
+        font-size: 27px;
+    }
+}
