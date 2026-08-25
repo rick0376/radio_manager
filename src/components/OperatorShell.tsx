@@ -3,6 +3,11 @@
 import type { ReactNode } from "react";
 
 import Image from "next/image";
+import Link from "next/link";
+
+import {
+    ArrowLeft,
+} from "lucide-react";
 
 import {
     hasRadioPermission,
@@ -32,10 +37,22 @@ export function OperatorShell({
             "canViewRadioLibrary",
         );
 
+    const canUsePlaylists =
+        hasRadioPermission(
+            session.user,
+            "canViewRadioPlaylists",
+        );
+
     const canUseSchedules =
         hasRadioPermission(
             session.user,
             "canViewRadioSchedules",
+        );
+
+    const canAccessMainDashboard =
+        hasRadioPermission(
+            session.user,
+            "canViewRadioDashboard",
         );
 
     return (
@@ -60,11 +77,7 @@ export function OperatorShell({
                     </div>
                 </div>
 
-                <div
-                    className={
-                        styles.headerActions
-                    }
-                >
+                <div className={styles.headerActions}>
                     <div className={styles.user}>
                         <span>
                             Olá,{" "}
@@ -78,6 +91,19 @@ export function OperatorShell({
                         </small>
                     </div>
 
+                    {canAccessMainDashboard && (
+                        <Link
+                            href="/dashboard"
+                            className={
+                                styles.mainDashboardButton
+                            }
+                        >
+                            <ArrowLeft size={18} />
+
+                            Painel principal
+                        </Link>
+                    )}
+
                     <LogoutButton />
                 </div>
             </header>
@@ -85,6 +111,9 @@ export function OperatorShell({
             <OperatorNavigation
                 canUseLibrary={
                     canUseLibrary
+                }
+                canUsePlaylists={
+                    canUsePlaylists
                 }
                 canUseSchedules={
                     canUseSchedules

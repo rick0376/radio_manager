@@ -53,6 +53,44 @@
     gap: 18px;
 }
 
+.mainDashboardButton {
+    min-height: 42px;
+    padding: 0 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(245, 179, 1, 0.35);
+    border-radius: 10px;
+
+    background: rgba(245, 179, 1, 0.08);
+
+    color: var(--gold);
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        background: rgba(245, 179, 1, 0.15);
+        border-color: var(--gold);
+
+        transform: translateY(-1px);
+    }
+}
+
 .user {
     display: flex;
     flex-direction: column;
@@ -168,4 +206,12 @@
 
         padding-top: 22px;
     }
+
+    .mainDashboardButton {
+        min-height: 40px;
+        padding: 0 12px;
+
+        font-size: 12px;
+    }
+
 }

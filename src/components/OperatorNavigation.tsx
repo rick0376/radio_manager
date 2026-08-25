@@ -7,6 +7,7 @@ import Link from "next/link";
 import {
     CalendarClock,
     Home,
+    ListMusic,
     Music2,
 } from "lucide-react";
 
@@ -16,11 +17,13 @@ import styles from "./OperatorShell.module.scss";
 
 type OperatorNavigationProps = {
     canUseLibrary: boolean;
+    canUsePlaylists: boolean;
     canUseSchedules: boolean;
 };
 
 export function OperatorNavigation({
     canUseLibrary,
+    canUsePlaylists,
     canUseSchedules,
 }: OperatorNavigationProps) {
     const pathname = usePathname();
@@ -31,6 +34,11 @@ export function OperatorNavigation({
     const isMusic =
         pathname.startsWith(
             "/operador/musicas",
+        );
+
+    const isPlaylists =
+        pathname.startsWith(
+            "/operador/playlists",
         );
 
     const isSchedule =
@@ -68,6 +76,21 @@ export function OperatorNavigation({
                 </Link>
             )}
 
+            {canUsePlaylists && (
+                <Link
+                    href="/operador/playlists"
+                    className={
+                        isPlaylists
+                            ? styles.activeLink
+                            : undefined
+                    }
+                >
+                    <ListMusic size={19} />
+
+                    Playlists
+                </Link>
+            )}
+
             {canUseSchedules && (
                 <Link
                     href="/operador/programacao"
@@ -77,9 +100,7 @@ export function OperatorNavigation({
                             : undefined
                     }
                 >
-                    <CalendarClock
-                        size={19}
-                    />
+                    <CalendarClock size={19} />
 
                     Programação
                 </Link>
