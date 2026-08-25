@@ -1,7 +1,5 @@
 // src/app/(operator)/operador/musicas/OperatorMusicClient.tsx
 
-// src/app/(operator)/operador/musicas/OperatorMusicClient.tsx
-
 "use client";
 
 import {
@@ -575,9 +573,9 @@ export default function OperatorMusicClient({
 
                     <label
                         className={`${styles.uploadButton} ${!playlist ||
-                                uploading
-                                ? styles.disabled
-                                : ""
+                            uploading
+                            ? styles.disabled
+                            : ""
                             }`}
                     >
                         {uploading ? (
@@ -613,17 +611,12 @@ export default function OperatorMusicClient({
                                 !playlist ||
                                 uploading
                             }
-                            onChange={(
-                                event,
-                            ) => {
-                                void uploadFiles(
-                                    event
-                                        .target
-                                        .files,
-                                );
+                            onChange={(event) => {
+                                const selectedFiles = event.target.files;
 
-                                event.target.value =
-                                    "";
+                                if (selectedFiles) {
+                                    void uploadFiles(selectedFiles);
+                                }
                             }}
                         />
                     </label>
